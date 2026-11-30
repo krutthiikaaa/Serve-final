@@ -17,7 +17,7 @@ export default defineConfig(({ command, mode }) => {
       throw new Error('VITE_API_URL must not point at localhost in production');
   }
   return {
-    base: command === 'build' ? '/staff/' : '/',
+    base: process.env.VITE_BASE ?? (command === 'build' ? '/staff/' : '/'),
     plugins: [react()],
     server: { port: 5173, strictPort: true },
     preview: { port: 4173, strictPort: true },
