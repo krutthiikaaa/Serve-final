@@ -1,6 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import express, { Router, type RequestHandler } from 'express';
+import express, {
+  Router,
+  type Request,
+  type Response,
+  type NextFunction,
+  type RequestHandler,
+} from 'express';
 import helmet, { type HelmetOptions } from 'helmet';
 import type { Env } from '../config/env.js';
 
@@ -109,7 +115,7 @@ function staticFiles(dir: string, hashedAssets: boolean): RequestHandler {
  * through to the JSON 404 instead of receiving HTML.
  */
 function appShell(indexFile: string): RequestHandler {
-  return (req, res, next) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     if (path.posix.extname(req.path) !== '') return next();
     res.setHeader('Cache-Control', REVALIDATE);
@@ -121,7 +127,7 @@ function appShell(indexFile: string): RequestHandler {
 
 /** `/staff` → `/staff/`, keeping the query string, so relative URLs resolve. */
 function trailingSlash(prefix: string): RequestHandler {
-  return (req, res, next) => {
+  return (req: Request, res: Response, next: NextFunction) => {
     const [pathname, query] = req.originalUrl.split('?', 2);
     if (pathname !== prefix) return next();
     res.redirect(301, `${prefix}/${query === undefined ? '' : `?${query}`}`);
