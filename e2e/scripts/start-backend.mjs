@@ -49,11 +49,18 @@ if (!tsxCli) {
 }
 
 const singleDomain = Boolean(process.env.E2E_WEB_ROOT);
+const proxyOrigin = process.env.E2E_SINGLE_DOMAIN_URL
+  ? new URL(process.env.E2E_SINGLE_DOMAIN_URL).origin
+  : '';
 const env = {
   ...process.env,
   NODE_ENV: 'test',
   PORT: String(E2E.apiPort),
-  CORS_ORIGINS: `${E2E.staffUrl},${E2E.adminUrl},${E2E.studentUrl},${E2E.apiUrl}`,
+  // E2E_SINGLE_DOMAIN_URL: an https proxy in front of this backend (see
+  // tests/single-domain.spec.ts); the browser's requests carry its origin.
+  CORS_ORIGINS: [E2E.staffUrl, E2E.adminUrl, E2E.studentUrl, E2E.apiUrl, proxyOrigin]
+    .filter(Boolean)
+    .join(','),
   LOG_LEVEL: 'warn',
   // Test-only sign-in (Google cannot run in automation); refused outside NODE_ENV=test.
   AUTH_TEST_SIGN_IN: 'true',
