@@ -19,7 +19,10 @@ export async function signIn(page: Page, url: string, email: string, password?: 
     });
     return;
   }
-  const res = await page.request.post(`${E2E.apiUrl}/api/auth/test/sign-in`, {
+  // Through an https proxy (E2E_SINGLE_DOMAIN_URL) the cookie must be set for
+  // the proxy's origin, the one the browser uses.
+  const api = process.env.E2E_SINGLE_DOMAIN_URL ?? E2E.apiUrl;
+  const res = await page.request.post(`${api}/api/auth/test/sign-in`, {
     data: { email },
     headers: { Origin: new URL(url).origin },
   });

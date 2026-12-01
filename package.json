@@ -30,6 +30,7 @@
     "test:e2e": "npm run test --workspace @serve/e2e",
     "test:e2e:single-domain": "npm run test:single-domain --workspace @serve/e2e",
     "build:web": "node scripts/build-web.mjs",
+    "build:render": "bash scripts/render-build.sh",
     "smoke:deploy": "node scripts/smoke-deploy.mjs"
   },
   "devDependencies": {

@@ -1,5 +1,11 @@
 # SERVE — Deployment (one domain, public demo)
 
+> **Current production deployment:** the existing Render service serves all
+> three apps, the API and Socket.IO from `https://serve-final.onrender.com`.
+> Follow [deployment-render.md](deployment-render.md) for it. This guide
+> describes the same one-origin layout on your own domain or server; its
+> Firebase sections predate the move to Better Auth and are out of date.
+
 This guide prepares SERVE for a **demo deployment on one public domain**.
 `YOUR_DOMAIN` is a placeholder throughout: no domain, server, database or
 Firebase project has been created for you. Every external step below needs the
